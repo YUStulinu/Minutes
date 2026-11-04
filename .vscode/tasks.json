@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "fetch dependencies", "type": "shell", "command": "bash scripts/fetch-deps.sh", "problemMatcher": [] },
+    { "label": "build minutes-asr (CUDA)", "type": "shell", "command": "cmake -S asr -B asr/build -DGGML_CUDA=ON && cmake --build asr/build --config Release --parallel", "group": "build", "problemMatcher": ["$msCompile"] },
+    { "label": "run the app", "type": "shell", "command": "npm start", "options": { "cwd": "${workspaceFolder}/app" }, "problemMatcher": [] },
+    { "label": "C++ tests", "type": "shell", "command": "ctest --test-dir asr/build -C Release --output-on-failure", "group": "test", "problemMatcher": [] },
+    { "label": "Python tests", "type": "shell", "command": ".venv/Scripts/python -m pytest -q", "options": { "cwd": "${workspaceFolder}/pipeline" }, "group": "test", "problemMatcher": [] },
+    { "label": "app tests", "type": "shell", "command": "npx vitest run", "options": { "cwd": "${workspaceFolder}/app" }, "group": "test", "problemMatcher": [] }
+  ]
+}

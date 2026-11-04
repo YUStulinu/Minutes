@@ -1,0 +1,14 @@
+# PyTorch with CUDA: pip install -r requirements.txt --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple
+torch==2.11.0
+torchaudio==2.11.0
+speechbrain==1.1.2
+numpy==2.5.4
+scipy==1.18.1
+scikit-learn==1.8.0
+pyarrow==26.0.1
+jiwer==4.0.0
+whisper-normalizer==1.0.0
+pyannote.metrics==4.2.0
+rapidfuzz==3.14.6
+httpx==0.28.1
+pytest==9.2.0

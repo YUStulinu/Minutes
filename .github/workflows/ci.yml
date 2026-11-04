@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  asr:
+    # Builds whisper.cpp (on the CPU) and minutes-asr with GCC and MSVC, runs the unit tests, then
+    # transcribes whisper.cpp's JFK sample with the tiny English model.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S asr -B asr/build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build asr/build --config Release --parallel
+      - run: ctest --test-dir asr/build -C Release --output-on-failure
+      - name: Transcribe a sample
+        run: |
+          curl -fsSL -o tiny.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin
+          echo "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f  tiny.bin" | sha256sum -c -
+          exe=$(find asr/build -name 'minutes-asr' -o -name 'minutes-asr.exe' | head -1)
+          "$exe" file asr/build/_deps/whisper-src/samples/jfk.wav --model tiny.bin --beam 1 | tee out.jsonl
+          grep -qi "ask not what your country can do for you" out.jsonl
+
+  pipeline:
+    # Speech regions, clustering, turns, attribution, quote anchoring, chunking, AMI readers.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: pip install numpy==2.5.4 scipy==1.18.1 rapidfuzz==3.14.6 httpx==0.28.1 pytest==9.2.0
+      - run: python -m pytest -q
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npx vitest run
+      - run: npm run build

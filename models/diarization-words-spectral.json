@@ -1,0 +1,15 @@
+{
+  "threshold": 0.02,
+  "method": "spectral",
+  "regions": "words",
+  "chosen_on": "AMI validation",
+  "validation_der": 0.3283,
+  "sweep": {
+    "0.02": 0.3283,
+    "0.05": 0.34,
+    "0.1": 0.3746,
+    "0.15": 0.4555,
+    "0.2": 0.6147,
+    "0.3": 0.7994
+  }
+}

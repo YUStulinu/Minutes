@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'self' file:; style-src 'self'" />
+    <title>Minutes</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Minutes</strong>
+      <span class="muted">transcripts, decisions and action items, all on this computer</span>
+      <span class="spacer"></span>
+      <button id="record" class="primary">● Record a meeting</button>
+      <button id="open">Open a recording…</button>
+      <button id="export" disabled>Export as Markdown</button>
+    </header>
+    <p id="status" class="status" aria-live="polite"></p>
+    <main>
+      <section id="transcript-panel">
+        <h2>Transcript</h2>
+        <div id="speakers" class="speakers"></div>
+        <audio id="player" controls hidden></audio>
+        <ol id="transcript" class="transcript"></ol>
+      </section>
+      <aside>
+        <h2>Decisions</h2>
+        <ul id="decisions" class="items"><li class="muted">Appears after the meeting is processed.</li></ul>
+        <h2>Action items</h2>
+        <ul id="actions" class="items"><li class="muted">Appears after the meeting is processed.</li></ul>
+        <p id="extraction" class="muted small"></p>
+      </aside>
+    </main>
+    <script type="module" src="dist/app.js"></script>
+  </body>
+</html>

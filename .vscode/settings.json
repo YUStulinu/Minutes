@@ -1,0 +1,8 @@
+{
+  "cmake.sourceDirectory": "${workspaceFolder}/asr",
+  "cmake.buildDirectory": "${workspaceFolder}/asr/build",
+  "python.defaultInterpreterPath": "${workspaceFolder}/pipeline/.venv/Scripts/python.exe",
+  "python.testing.pytestEnabled": true,
+  "python.testing.cwd": "${workspaceFolder}/pipeline",
+  "search.exclude": { "data": true, "third_party": true, "asr/build": true, "**/node_modules": true }
+}

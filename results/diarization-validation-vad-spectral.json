@@ -1,0 +1,88 @@
+{
+  "split": "validation",
+  "regions": "vad",
+  "method": "spectral",
+  "meetings": 18,
+  "parameter": 0.02,
+  "collar": 0.25,
+  "overlap_scored": true,
+  "der": 0.2345,
+  "missed": 0.2129,
+  "false_alarm": 0.0077,
+  "confusion": 0.0139,
+  "speakers_found_vs_true": {
+    "ES2011a": [
+      3,
+      4
+    ],
+    "ES2011b": [
+      4,
+      4
+    ],
+    "ES2011c": [
+      4,
+      4
+    ],
+    "ES2011d": [
+      4,
+      4
+    ],
+    "IB4001": [
+      4,
+      4
+    ],
+    "IB4002": [
+      4,
+      4
+    ],
+    "IB4003": [
+      4,
+      4
+    ],
+    "IB4004": [
+      4,
+      4
+    ],
+    "IB4010": [
+      4,
+      4
+    ],
+    "IB4011": [
+      4,
+      4
+    ],
+    "IS1008a": [
+      4,
+      4
+    ],
+    "IS1008b": [
+      4,
+      4
+    ],
+    "IS1008c": [
+      4,
+      4
+    ],
+    "IS1008d": [
+      4,
+      4
+    ],
+    "TS3004a": [
+      4,
+      4
+    ],
+    "TS3004b": [
+      4,
+      4
+    ],
+    "TS3004c": [
+      4,
+      4
+    ],
+    "TS3004d": [
+      4,
+      4
+    ]
+  },
+  "right_speaker_count": 17
+}

@@ -1,0 +1,9 @@
+data/
+third_party/
+asr/build/
+pipeline/.venv/
+**/__pycache__/
+.pytest_cache/
+app/node_modules/
+app/dist/
+app/renderer/dist/

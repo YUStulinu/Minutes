@@ -1,0 +1,1013 @@
+{
+  "pipeline": {
+    "summary_actions_found": "6/18",
+    "summary_decisions_found": "21/62",
+    "recall_all": 0.338,
+    "items_extracted": 114,
+    "items_per_meeting": 9.5,
+    "share_of_items_matching_a_summary_point": 0.342,
+    "proposed_by_the_model": 134,
+    "dropped_quote_not_in_transcript": 16,
+    "per_meeting": {
+      "ES2004a": {
+        "items": 5,
+        "matched_items": 0,
+        "gold": {
+          "action": [
+            {
+              "gold": "The group will prepare for the functional design meeting to discuss the components and functions of the product.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "ES2004b": {
+        "items": 17,
+        "matched_items": 10,
+        "gold": {
+          "action": [
+            {
+              "gold": "The Marketing Expert will research consumers' opinions on instruction manuals.",
+              "matched": [
+                "Users dislike the look and feel of current remote controls.",
+                "Most users find remote controls ugly.",
+                "The group will consider the design of the remote control.",
+                "S3 will research the design concept of Nokia's remote control.",
+                "Choose 5-6 designs for the remote control"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "gold": "It was decided that the group will produce one product design instead of creating alternate designs in an attempt to accomodate different users' preferences.",
+              "matched": []
+            },
+            {
+              "gold": "The marketing will be focused towards a young, business-class buyer.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will feature Video Plus capabilities and a seashell-like shape to accomodate the LCD display and the flip screen.",
+              "matched": [
+                "To use a flip-top design for the remote control.",
+                "The group will consider the design of the remote control.",
+                "S3 will research the design concept of Nokia's remote control.",
+                "Choose 5-6 designs for the remote control"
+              ]
+            },
+            {
+              "gold": "The remote will be bundled with a docking station to recharge the remote's batteries and a user-friendly instruction manual, and multiple casings will be made available.",
+              "matched": [
+                "To use a flip-top design for the remote control.",
+                "Users dislike the look and feel of current remote controls.",
+                "80% of users would spend more money for a fancy-looking remote control.",
+                "50% of users only use 10% of the buttons.",
+                "Most users find remote controls ugly.",
+                "The group will consider the design of the remote control.",
+                "S0 will look into the battery type.",
+                "S3 will research the design concept of Nokia's remote control.",
+                "S2 will look into the company logo for the design.",
+                "Choose 5-6 designs for the remote control"
+              ]
+            }
+          ]
+        }
+      },
+      "ES2004c": {
+        "items": 17,
+        "matched_items": 4,
+        "gold": {
+          "decision": [
+            {
+              "gold": "It was decided that the remote would feature an LCD screen, rubber buttons, colorful rubber changeable skins, a kinetic battery, and possibly speech recognition if it is still within the budget to include it.",
+              "matched": [
+                "An LCD display will be on the top side of the flip top.",
+                "The remote will have a detachable rubber cover.",
+                "The remote will use fruit and vegetable colors for the rubber cover.",
+                "Recap the decisions made in the meeting."
+              ]
+            }
+          ]
+        }
+      },
+      "ES2004d": {
+        "items": 12,
+        "matched_items": 1,
+        "gold": {
+          "action": [
+            {
+              "gold": "The group will suggest to the management that speech recognition remain in the product design.",
+              "matched": []
+            },
+            {
+              "gold": "All members will fill out a final evaluation questionnaire.",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "It was decided that the speech recognition component seemed feasible, so it was added to the prototype design to provide a device locator function.",
+              "matched": []
+            },
+            {
+              "gold": "It was removed when the project exceeded its initial budget, but it will be suggested to the management that the speech recognition should remain in the product design.",
+              "matched": [
+                "Voice recognition will be removed from the product."
+              ]
+            },
+            {
+              "gold": "The plastic case will be a neutral color, and the changeable rubber cases will be available in vibrant, fruit colors.",
+              "matched": []
+            },
+            {
+              "gold": "The LCD screen will appear only in black and white.",
+              "matched": []
+            },
+            {
+              "gold": "The company logo will appear on the inside of the device when opened.",
+              "matched": []
+            },
+            {
+              "gold": "The group decided that the device fulfilled enough of the project's initial goals to continue in production.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "IS1009a": {
+        "items": 6,
+        "matched_items": 2,
+        "gold": {
+          "action": [
+            {
+              "gold": "The industrial designer will work on the working design and technical function.",
+              "matched": [
+                "Jan-V will handle the technical functional designs and specifications of the user interface."
+              ]
+            },
+            {
+              "gold": "The interface specialist will do the working design and functional design.",
+              "matched": []
+            },
+            {
+              "gold": "The marketing manager will look for user requirement specifications such as friendliness",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "Selling price will be twenty five Euro.",
+              "matched": []
+            },
+            {
+              "gold": "Company aims to profit fifty million Euro.",
+              "matched": []
+            },
+            {
+              "gold": "It should be compact, multi-functional, different in shape/color/material.",
+              "matched": [
+                "The remote control should be multifunctional."
+              ]
+            },
+            {
+              "gold": "Have a locator to help find the remote when it is lost.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "IS1009b": {
+        "items": 10,
+        "matched_items": 3,
+        "gold": {
+          "decision": [
+            {
+              "gold": "They cannot make a device that works on the whole house- will need a focus.",
+              "matched": []
+            },
+            {
+              "gold": "They will eliminate teletext.",
+              "matched": [
+                "Teletext control will be eliminated."
+              ]
+            },
+            {
+              "gold": "They will maintain the corporate image by using the proper designs and colors.",
+              "matched": []
+            },
+            {
+              "gold": "Their target group is basically everybody who owns a TV.",
+              "matched": [
+                "The group decided to address the target group issue.",
+                "The target group is basically everybody."
+              ]
+            }
+          ]
+        }
+      },
+      "IS1009c": {
+        "items": 6,
+        "matched_items": 3,
+        "gold": {
+          "action": [
+            {
+              "gold": "The marketing expert will do the product evaluation.",
+              "matched": []
+            },
+            {
+              "gold": "The industrial designer and interface specialist will work together on a prototype using modeling clay.",
+              "matched": [
+                "Jana and Francine will work on a prototype using modeling clay."
+              ]
+            },
+            {
+              "gold": "The industrial designer will come up with a user interface design.",
+              "matched": []
+            },
+            {
+              "gold": "Their coaches will send specific instructions and answer questions.",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "They decided that the product should be bright, colorful, trendy in design, strong, compact, have push buttons, and contain supplement features (possibly mute button, swapping button, voice recognition).",
+              "matched": [
+                "Use push buttons instead of scrolls.",
+                "Voice recognition will be a supplement feature."
+              ]
+            },
+            {
+              "gold": "The power source will be batteries because it is cost-effective.",
+              "matched": []
+            },
+            {
+              "gold": "They will have the industrial engineer do more research on the cost of voice recognition before deciding whether to include that function.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "IS1009d": {
+        "items": 10,
+        "matched_items": 2,
+        "gold": {
+          "decision": [
+            {
+              "gold": "The remote is a snail shape with bright colors, blue and yellow with multi-colored buttons.",
+              "matched": []
+            },
+            {
+              "gold": "Compact in size.",
+              "matched": []
+            },
+            {
+              "gold": "It includes a remote holder in the shape of a shell.",
+              "matched": []
+            },
+            {
+              "gold": "The case will be made of plastic and the buttons of soft rubber.",
+              "matched": []
+            },
+            {
+              "gold": "Its features will include an on/off button, two mute buttons, nine channel buttons, two buttons for increasing/decreasing the volume, two buttons for scrolling up/down channels, a menu button in the center which controls the color/sharpness/brightness of the picture, and a swapping button.",
+              "matched": [
+                "The remote will have a swapping button.",
+                "Voice recognition is chosen as a key selling point."
+              ]
+            },
+            {
+              "gold": "Channel buttons numbered, rest of the buttons have symbols indicating function.",
+              "matched": []
+            },
+            {
+              "gold": "Light emitting diode is flourescent green.",
+              "matched": []
+            },
+            {
+              "gold": "In their cost evaluation they got 8.20, not factoring in the voice recognition feature.",
+              "matched": []
+            },
+            {
+              "gold": "They decide to settle for the level of quality the remaining 4.30 euros will get them.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "TS3003a": {
+        "items": 4,
+        "matched_items": 1,
+        "gold": {
+          "action": [
+            {
+              "gold": "The team members will work on their individual projects",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The selling price will be 25 Euro.",
+              "matched": []
+            },
+            {
+              "gold": "The focus will be on an international market.",
+              "matched": []
+            },
+            {
+              "gold": "The production cost cannot exceed 12.50 Euro.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be able to control multiple devices.",
+              "matched": [
+                "The group decided to make one remote control that can operate multiple devices."
+              ]
+            },
+            {
+              "gold": "The remote will be shockproof.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be waterproof.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "TS3003b": {
+        "items": 11,
+        "matched_items": 7,
+        "gold": {
+          "action": [
+            {
+              "gold": "The industrial designer will work on the components concept.",
+              "matched": [
+                "Industrial designer will do the components concept."
+              ]
+            },
+            {
+              "gold": "The user interface designer will work on the user interface concept and trend-watching",
+              "matched": [
+                "User interface designer will do the user interface concept."
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The remote will only be used for televisions.",
+              "matched": []
+            },
+            {
+              "gold": "The user target group consists of adults age sixty to eighty.",
+              "matched": [
+                "Target group is people above 60."
+              ]
+            },
+            {
+              "gold": "The corporate image must be visible in the design of the remote.",
+              "matched": []
+            },
+            {
+              "gold": "The team will implement teletext in their design if it does not cost too much.",
+              "matched": [
+                "Teletext can be a function if it doesn't increase costs."
+              ]
+            },
+            {
+              "gold": "The remote will only have a few buttons.",
+              "matched": [
+                "An audio signal feature will be considered.",
+                "A small LCD screen will be added to explain button functions."
+              ]
+            },
+            {
+              "gold": "The remote will have a docking station.",
+              "matched": [
+                "The remote control will have a docking station."
+              ]
+            },
+            {
+              "gold": "The remote will have an audio signal to allow users to locate it when misplaced-the team will focus on creating a remote for elderly people.",
+              "matched": [
+                "An audio signal feature will be considered.",
+                "Target group is people above 60."
+              ]
+            },
+            {
+              "gold": "The remote will feature a small LCD screen.",
+              "matched": [
+                "A small LCD screen will be added to explain button functions."
+              ]
+            },
+            {
+              "gold": "The remote will be fancy.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be easy to learn.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be made to accommodate different languages.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "TS3003c": {
+        "items": 9,
+        "matched_items": 5,
+        "gold": {
+          "action": [
+            {
+              "gold": "The team members will look at the corporate website.",
+              "matched": [
+                "Check the corporate website for design inspiration"
+              ]
+            },
+            {
+              "gold": "The user interface designer will continue with what he has been working on.",
+              "matched": []
+            },
+            {
+              "gold": "The industrial designer and user interface designer will work together",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The remote will have a docking station.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will use a conventional battery and a docking station which recharges the battery.",
+              "matched": [
+                "Choose a simple battery as the energy source."
+              ]
+            },
+            {
+              "gold": "The remote will use an advanced chip.",
+              "matched": [
+                "Use an advanced chipset."
+              ]
+            },
+            {
+              "gold": "The remote will have changeable case covers.",
+              "matched": [
+                "Consider a changeable case option."
+              ]
+            },
+            {
+              "gold": "The case covers will be available in wood or plastic.",
+              "matched": []
+            },
+            {
+              "gold": "The case will be single curved.",
+              "matched": [
+                "Choose a single curved case design"
+              ]
+            }
+          ]
+        }
+      },
+      "TS3003d": {
+        "items": 7,
+        "matched_items": 1,
+        "gold": {
+          "action": [
+            {
+              "gold": "The project manager will prepare the final presentation, while the rest of the group will fill in a questionnaire.",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The prototype will use a rechargable battery.",
+              "matched": []
+            },
+            {
+              "gold": "The case will be plastic and will be made in single-curve form.",
+              "matched": [
+                "To keep the single curved design"
+              ]
+            },
+            {
+              "gold": "Five buttons are going to be used: one for channel selection, one for volume (both assisted by the scrollwheel), teletext, on-off and help button.",
+              "matched": []
+            },
+            {
+              "gold": "These would be made of rubber in a colour different from that of the case.",
+              "matched": []
+            },
+            {
+              "gold": "Their functionality will be enriched by the use of a scrollwheel (going up or down the channel list, changing the volume, etc.).",
+              "matched": []
+            },
+            {
+              "gold": "Standard buttons like the ones for teletext shortcuts were considered superfluous.",
+              "matched": []
+            },
+            {
+              "gold": "An LCD screen will be providing functional information, and context tips when using the scrollwheel.",
+              "matched": []
+            },
+            {
+              "gold": "The revised prototype will probably be targeted to a younger one, or even across the population.",
+              "matched": []
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reference": {
+    "summary_actions_found": "6/18",
+    "summary_decisions_found": "13/62",
+    "recall_all": 0.237,
+    "items_extracted": 99,
+    "items_per_meeting": 8.2,
+    "share_of_items_matching_a_summary_point": 0.232,
+    "proposed_by_the_model": 139,
+    "dropped_quote_not_in_transcript": 37,
+    "per_meeting": {
+      "ES2004a": {
+        "items": 3,
+        "matched_items": 0,
+        "gold": {
+          "action": [
+            {
+              "gold": "The group will prepare for the functional design meeting to discuss the components and functions of the product.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "ES2004b": {
+        "items": 9,
+        "matched_items": 2,
+        "gold": {
+          "action": [
+            {
+              "gold": "The Marketing Expert will research consumers' opinions on instruction manuals.",
+              "matched": [
+                "Instruction manuals will be considered for improvement"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "gold": "It was decided that the group will produce one product design instead of creating alternate designs in an attempt to accomodate different users' preferences.",
+              "matched": []
+            },
+            {
+              "gold": "The marketing will be focused towards a young, business-class buyer.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will feature Video Plus capabilities and a seashell-like shape to accomodate the LCD display and the flip screen.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be bundled with a docking station to recharge the remote's batteries and a user-friendly instruction manual, and multiple casings will be made available.",
+              "matched": [
+                "Design a user-friendly manual.",
+                "Instruction manuals will be considered for improvement"
+              ]
+            }
+          ]
+        }
+      },
+      "ES2004c": {
+        "items": 17,
+        "matched_items": 1,
+        "gold": {
+          "decision": [
+            {
+              "gold": "It was decided that the remote would feature an LCD screen, rubber buttons, colorful rubber changeable skins, a kinetic battery, and possibly speech recognition if it is still within the budget to include it.",
+              "matched": [
+                "They decided on an L_C_D_ display on the top side of the flip and rubberised buttons on the bottom side."
+              ]
+            }
+          ]
+        }
+      },
+      "ES2004d": {
+        "items": 12,
+        "matched_items": 3,
+        "gold": {
+          "action": [
+            {
+              "gold": "The group will suggest to the management that speech recognition remain in the product design.",
+              "matched": []
+            },
+            {
+              "gold": "All members will fill out a final evaluation questionnaire.",
+              "matched": [
+                "The group will use a seven-point scale for evaluation.",
+                "The group agreed to evaluate the prototype against the criteria using a seven-point scale.",
+                "They will give individual ratings and take an average."
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "gold": "It was decided that the speech recognition component seemed feasible, so it was added to the prototype design to provide a device locator function.",
+              "matched": []
+            },
+            {
+              "gold": "It was removed when the project exceeded its initial budget, but it will be suggested to the management that the speech recognition should remain in the product design.",
+              "matched": []
+            },
+            {
+              "gold": "The plastic case will be a neutral color, and the changeable rubber cases will be available in vibrant, fruit colors.",
+              "matched": []
+            },
+            {
+              "gold": "The LCD screen will appear only in black and white.",
+              "matched": []
+            },
+            {
+              "gold": "The company logo will appear on the inside of the device when opened.",
+              "matched": []
+            },
+            {
+              "gold": "The group decided that the device fulfilled enough of the project's initial goals to continue in production.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "IS1009a": {
+        "items": 4,
+        "matched_items": 0,
+        "gold": {
+          "action": [
+            {
+              "gold": "The industrial designer will work on the working design and technical function.",
+              "matched": []
+            },
+            {
+              "gold": "The interface specialist will do the working design and functional design.",
+              "matched": []
+            },
+            {
+              "gold": "The marketing manager will look for user requirement specifications such as friendliness",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "Selling price will be twenty five Euro.",
+              "matched": []
+            },
+            {
+              "gold": "Company aims to profit fifty million Euro.",
+              "matched": []
+            },
+            {
+              "gold": "It should be compact, multi-functional, different in shape/color/material.",
+              "matched": []
+            },
+            {
+              "gold": "Have a locator to help find the remote when it is lost.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "IS1009b": {
+        "items": 14,
+        "matched_items": 2,
+        "gold": {
+          "decision": [
+            {
+              "gold": "They cannot make a device that works on the whole house- will need a focus.",
+              "matched": []
+            },
+            {
+              "gold": "They will eliminate teletext.",
+              "matched": [
+                "Teletext should be eliminated."
+              ]
+            },
+            {
+              "gold": "They will maintain the corporate image by using the proper designs and colors.",
+              "matched": []
+            },
+            {
+              "gold": "Their target group is basically everybody who owns a TV.",
+              "matched": [
+                "The target group is basically everybody."
+              ]
+            }
+          ]
+        }
+      },
+      "IS1009c": {
+        "items": 4,
+        "matched_items": 2,
+        "gold": {
+          "action": [
+            {
+              "gold": "The marketing expert will do the product evaluation.",
+              "matched": []
+            },
+            {
+              "gold": "The industrial designer and interface specialist will work together on a prototype using modeling clay.",
+              "matched": []
+            },
+            {
+              "gold": "The industrial designer will come up with a user interface design.",
+              "matched": []
+            },
+            {
+              "gold": "Their coaches will send specific instructions and answer questions.",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "They decided that the product should be bright, colorful, trendy in design, strong, compact, have push buttons, and contain supplement features (possibly mute button, swapping button, voice recognition).",
+              "matched": [
+                "The group agreed on a bright, colorful, compact, and strong case design.",
+                "Speech recognition will be a supplement if possible."
+              ]
+            },
+            {
+              "gold": "The power source will be batteries because it is cost-effective.",
+              "matched": []
+            },
+            {
+              "gold": "They will have the industrial engineer do more research on the cost of voice recognition before deciding whether to include that function.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "IS1009d": {
+        "items": 8,
+        "matched_items": 1,
+        "gold": {
+          "decision": [
+            {
+              "gold": "The remote is a snail shape with bright colors, blue and yellow with multi-colored buttons.",
+              "matched": []
+            },
+            {
+              "gold": "Compact in size.",
+              "matched": []
+            },
+            {
+              "gold": "It includes a remote holder in the shape of a shell.",
+              "matched": []
+            },
+            {
+              "gold": "The case will be made of plastic and the buttons of soft rubber.",
+              "matched": []
+            },
+            {
+              "gold": "Its features will include an on/off button, two mute buttons, nine channel buttons, two buttons for increasing/decreasing the volume, two buttons for scrolling up/down channels, a menu button in the center which controls the color/sharpness/brightness of the picture, and a swapping button.",
+              "matched": [
+                "The group agreed on the design of the remote control."
+              ]
+            },
+            {
+              "gold": "Channel buttons numbered, rest of the buttons have symbols indicating function.",
+              "matched": [
+                "The group agreed on the design of the remote control."
+              ]
+            },
+            {
+              "gold": "Light emitting diode is flourescent green.",
+              "matched": []
+            },
+            {
+              "gold": "In their cost evaluation they got 8.20, not factoring in the voice recognition feature.",
+              "matched": []
+            },
+            {
+              "gold": "They decide to settle for the level of quality the remaining 4.30 euros will get them.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "TS3003a": {
+        "items": 4,
+        "matched_items": 0,
+        "gold": {
+          "action": [
+            {
+              "gold": "The team members will work on their individual projects",
+              "matched": []
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The selling price will be 25 Euro.",
+              "matched": []
+            },
+            {
+              "gold": "The focus will be on an international market.",
+              "matched": []
+            },
+            {
+              "gold": "The production cost cannot exceed 12.50 Euro.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be able to control multiple devices.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be shockproof.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be waterproof.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "TS3003b": {
+        "items": 8,
+        "matched_items": 6,
+        "gold": {
+          "action": [
+            {
+              "gold": "The industrial designer will work on the components concept.",
+              "matched": [
+                "Industrial Designer will create components concept."
+              ]
+            },
+            {
+              "gold": "The user interface designer will work on the user interface concept and trend-watching",
+              "matched": [
+                "User Interface Designer will create user interface concept.",
+                "Trend-watching will be done."
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The remote will only be used for televisions.",
+              "matched": []
+            },
+            {
+              "gold": "The user target group consists of adults age sixty to eighty.",
+              "matched": [
+                "Focus on the target group of elderly people over sixty."
+              ]
+            },
+            {
+              "gold": "The corporate image must be visible in the design of the remote.",
+              "matched": []
+            },
+            {
+              "gold": "The team will implement teletext in their design if it does not cost too much.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will only have a few buttons.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will have a docking station.",
+              "matched": [
+                "Focus on the docking station and extras for the remote control."
+              ]
+            },
+            {
+              "gold": "The remote will have an audio signal to allow users to locate it when misplaced-the team will focus on creating a remote for elderly people.",
+              "matched": [
+                "Do some research into what elderly people like to have in a new remote control.",
+                "Focus on the target group of elderly people over sixty."
+              ]
+            },
+            {
+              "gold": "The remote will feature a small LCD screen.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be fancy.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be easy to learn.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will be made to accommodate different languages.",
+              "matched": []
+            }
+          ]
+        }
+      },
+      "TS3003c": {
+        "items": 7,
+        "matched_items": 2,
+        "gold": {
+          "action": [
+            {
+              "gold": "The team members will look at the corporate website.",
+              "matched": []
+            },
+            {
+              "gold": "The user interface designer will continue with what he has been working on.",
+              "matched": []
+            },
+            {
+              "gold": "The industrial designer and user interface designer will work together",
+              "matched": [
+                "The Industrial Designer and User Interface Designer will work together on the look-and-feel design."
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The remote will have a docking station.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will use a conventional battery and a docking station which recharges the battery.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will use an advanced chip.",
+              "matched": []
+            },
+            {
+              "gold": "The remote will have changeable case covers.",
+              "matched": []
+            },
+            {
+              "gold": "The case covers will be available in wood or plastic.",
+              "matched": []
+            },
+            {
+              "gold": "The case will be single curved.",
+              "matched": [
+                "Choose a single curved case design"
+              ]
+            }
+          ]
+        }
+      },
+      "TS3003d": {
+        "items": 9,
+        "matched_items": 4,
+        "gold": {
+          "action": [
+            {
+              "gold": "The project manager will prepare the final presentation, while the rest of the group will fill in a questionnaire.",
+              "matched": [
+                "A will make the final presentation"
+              ]
+            }
+          ],
+          "decision": [
+            {
+              "gold": "The prototype will use a rechargable battery.",
+              "matched": []
+            },
+            {
+              "gold": "The case will be plastic and will be made in single-curve form.",
+              "matched": [
+                "The group decided to use a single curved design for the remote control."
+              ]
+            },
+            {
+              "gold": "Five buttons are going to be used: one for channel selection, one for volume (both assisted by the scrollwheel), teletext, on-off and help button.",
+              "matched": [
+                "The group decided to keep the on-off, volume, channel, and help buttons.",
+                "They decided to leave the teletext button in."
+              ]
+            },
+            {
+              "gold": "These would be made of rubber in a colour different from that of the case.",
+              "matched": []
+            },
+            {
+              "gold": "Their functionality will be enriched by the use of a scrollwheel (going up or down the channel list, changing the volume, etc.).",
+              "matched": []
+            },
+            {
+              "gold": "Standard buttons like the ones for teletext shortcuts were considered superfluous.",
+              "matched": []
+            },
+            {
+              "gold": "An LCD screen will be providing functional information, and context tips when using the scrollwheel.",
+              "matched": []
+            },
+            {
+              "gold": "The revised prototype will probably be targeted to a younger one, or even across the population.",
+              "matched": []
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "split": "validation",
+  "setting": "plain",
+  "meetings": 18,
+  "audio_hours": 9.42,
+  "wer": 0.22,
+  "substitutions": 0.0445,
+  "deletions": 0.142,
+  "insertions": 0.0335,
+  "reference_words": 94496,
+  "per_meeting": {
+    "ES2011a": 0.2109,
+    "ES2011b": 0.1948,
+    "ES2011c": 0.2033,
+    "ES2011d": 0.191,
+    "IB4001": 0.1843,
+    "IB4002": 0.3298,
+    "IB4003": 0.191,
+    "IB4004": 0.223,
+    "IB4010": 0.2229,
+    "IB4011": 0.1922,
+    "IS1008a": 0.0921,
+    "IS1008b": 0.2285,
+    "IS1008c": 0.1375,
+    "IS1008d": 0.1665,
+    "TS3004a": 0.2722,
+    "TS3004b": 0.271,
+    "TS3004c": 0.2847,
+    "TS3004d": 0.2684
+  },
+  "real_time_factor": 0.0384
+}

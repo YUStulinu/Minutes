@@ -1,0 +1,30 @@
+{
+  "split": "test",
+  "setting": "vad",
+  "meetings": 16,
+  "audio_hours": 8.89,
+  "wer": 0.2433,
+  "substitutions": 0.0473,
+  "deletions": 0.1823,
+  "insertions": 0.0137,
+  "reference_words": 89613,
+  "per_meeting": {
+    "EN2002a": 0.3174,
+    "EN2002b": 0.3527,
+    "EN2002c": 0.2808,
+    "EN2002d": 0.3997,
+    "ES2004a": 0.2496,
+    "ES2004b": 0.1877,
+    "ES2004c": 0.1822,
+    "ES2004d": 0.2649,
+    "IS1009a": 0.2168,
+    "IS1009b": 0.1573,
+    "IS1009c": 0.1491,
+    "IS1009d": 0.1465,
+    "TS3003a": 0.2264,
+    "TS3003b": 0.1565,
+    "TS3003c": 0.1506,
+    "TS3003d": 0.2377
+  },
+  "real_time_factor": 0.0363
+}
