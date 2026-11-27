@@ -157,6 +157,11 @@ On 6 minutes of AMI's ES2004d, saved at 48 kHz stereo, steps 1 and 3 took 26 s o
 Four decisions were written from the transcript, plus one invented action. The check kept the
 four, each with its speaker and time, and dropped the invented one.
 
+The same test from a fresh clone, with the release's CPU `minutes-asr` and PyTorch without CUDA,
+took 303 s, about 50 s per minute of audio. It kept and dropped the same items. Against AMI's
+manual transcript of those 6 minutes, the CPU transcript has a 33.4% word error rate and the
+GPU one 34.0%: the two differ, but neither is worse.
+
 Without building from source, take `minutes-asr` from a
 [release](https://github.com/YUStulinu/Minutes/releases) (CPU build, Windows or Linux) and point
 `MINUTES_ASR` at it. `scripts/fetch-deps.sh` still downloads the models, and the Python

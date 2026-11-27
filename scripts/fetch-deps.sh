@@ -30,14 +30,18 @@ fetch() { # url sha256 file
   fi
 }
 
-[ -d "$tp/whisper.cpp" ] || git clone -q https://github.com/ggml-org/whisper.cpp "$tp/whisper.cpp"
-git -C "$tp/whisper.cpp" checkout -q d1be6fde11ac6e0407606b4e42fe72d34add8037  # v1.9.5
-
 hf="https://huggingface.co"
 fetch "$hf/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-large-v3-turbo.bin" \
   1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69 "$tp/models/ggml-large-v3-turbo.bin"
 fetch "$hf/ggml-org/whisper-vad/resolve/9ffd54a1e1ee413ddf265af9913beaf518d1639b/ggml-silero-v5.1.2.bin" \
   29940d98d42b91fbd05ce489f3ecf7c72f0a42f027e4875919a28fb4c04ea2cf "$tp/models/ggml-silero-v5.1.2.bin"
+
+# whisper.cpp's source, for building minutes-asr (a release download of it needs none). The models
+# come first, so they are there even if this fails. Some of its example paths pass Windows' 260
+# characters in a deep folder: core.longpaths lets git write them.
+[ -d "$tp/whisper.cpp/.git" ] || git -c core.longpaths=true clone -q https://github.com/ggml-org/whisper.cpp "$tp/whisper.cpp"
+git -C "$tp/whisper.cpp" config core.longpaths true
+git -C "$tp/whisper.cpp" checkout -q d1be6fde11ac6e0407606b4e42fe72d34add8037  # v1.9.5
 
 if [ $ami = 1 ]; then
   raw="$root/data/raw"
