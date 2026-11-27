@@ -7,3 +7,4 @@ pipeline/.venv/
 app/node_modules/
 app/dist/
 app/renderer/dist/
+/dist/

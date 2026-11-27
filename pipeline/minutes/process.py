@@ -46,8 +46,8 @@ def main() -> None:
 
     stage("separating speakers")
     import torch
-    from minutes.diarize import Embedder, attribute, cluster, cluster_spectral, speech_regions, turns_from_windows, windows
-    from minutes.evaluate_diarization import load_audio
+    from minutes.diarize import (Embedder, attribute, cluster, cluster_spectral, load_audio, speech_regions,
+                                 turns_from_windows, windows)
     # The settings chosen on the AMI validation meetings (minutes.evaluate_diarization).
     config_path = ROOT / "models" / "diarization.json"
     config = json.loads(config_path.read_text()) if config_path.exists() else {"method": "spectral", "regions": "vad", "threshold": 0.02}

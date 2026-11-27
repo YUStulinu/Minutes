@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -22,9 +23,13 @@ from whisper_normalizer.english import EnglishTextNormalizer
 
 from minutes.ami import MEETINGS, ROOT
 
-EXE = ROOT / "asr" / "build" / "Release" / "minutes-asr.exe"
-if not EXE.exists():
-    EXE = ROOT / "asr" / "build" / "minutes-asr"
+# MINUTES_ASR points to a prebuilt minutes-asr (a release download), as it does for the app.
+if os.environ.get("MINUTES_ASR"):
+    EXE = Path(os.environ["MINUTES_ASR"])
+else:
+    EXE = ROOT / "asr" / "build" / "Release" / "minutes-asr.exe"
+    if not EXE.exists():
+        EXE = ROOT / "asr" / "build" / "minutes-asr"
 MODELS = ROOT / "third_party" / "models"
 normalise = EnglishTextNormalizer()
 

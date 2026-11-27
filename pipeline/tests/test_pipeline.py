@@ -47,6 +47,38 @@ def test_quotes_are_anchored_or_rejected():
     assert norm("Fine, I'll draw!") == "fine i'll draw"
 
 
+def test_items_from_elsewhere_are_checked_against_the_transcript():
+    from minutes.check import check
+
+    lines = [{"speaker": "S0", "start": 1, "end": 5, "text": "Okay so I think we should, um, go with the rubber case."},
+             {"speaker": "S1", "start": 6, "end": 9, "text": "Fine, I'll draw it up by Friday."}]
+    out = check([{"type": "action", "text": "S1 draws it up by Friday", "quote": "I'll draw it up by Friday"},
+                 {"type": "decision", "text": "Titanium case", "quote": "we decided to use titanium"},
+                 {"type": "decision", "text": "Rubber case", "quote": "we should go with the rubber case"}], lines)
+    assert [i["text"] for i in out["kept"]] == ["Rubber case", "S1 draws it up by Friday"]  # in meeting order
+    assert out["kept"][1]["speaker"] == "S1" and out["kept"][1]["start"] == 6
+    assert [i["text"] for i in out["dropped"]] == ["Titanium case"]
+
+    # A quote across a speaker cut is found, and names both speakers.
+    cut = [{"speaker": "S2", "start": 39, "end": 41, "text": "And are we happy with the cost in"},
+           {"speaker": "S1", "start": 42, "end": 44, "text": "that? Yeah, yeah, that was feasible."}]
+    out = check([{"type": "decision", "text": "Cost is fine", "quote": "are we happy with the cost in that? Yeah, that was feasible"}], cut)
+    assert out["kept"][0]["speaker"] == "S2, S1" and out["kept"][0]["start"] == 39 and out["kept"][0]["end"] == 44
+
+
+def test_audio_at_other_rates_becomes_16_khz(tmp_path):
+    from scipy.io import wavfile
+
+    from minutes.diarize import load_audio
+
+    t = np.arange(48000) / 48000  # one second of a 440 Hz tone at 48 kHz, stereo
+    tone = (0.5 * np.sin(2 * np.pi * 440 * t) * 32767).astype(np.int16)
+    wavfile.write(tmp_path / "a.wav", 48000, np.stack([tone, tone], 1))
+    audio = load_audio(tmp_path / "a.wav")
+    assert audio.ndim == 1 and len(audio) == 16000
+    assert abs(float(np.abs(audio).max()) - 0.5) < 0.02
+
+
 def test_chunks_overlap_and_cover_everything():
     lines = [{"text": "w " * 100, "start": i, "end": i + 1, "speaker": "S0"} for i in range(40)]
     parts = chunks(lines, words=1500, overlap=200)

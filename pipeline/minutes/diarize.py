@@ -21,6 +21,23 @@ SAMPLE_RATE = 16000
 WINDOW, STEP = 1.5, 0.75
 
 
+def load_audio(path: Path) -> np.ndarray:
+    """Mono float audio at 16 kHz, whatever the WAV's rate (recordings are often 44.1 or 48 kHz)."""
+    from math import gcd
+
+    from scipy.io import wavfile
+    from scipy.signal import resample_poly
+
+    rate, data = wavfile.read(path)
+    data = data.astype(np.float32) / (32768.0 if data.dtype == np.int16 else 1.0)
+    if data.ndim > 1:
+        data = data.mean(1)
+    if rate != SAMPLE_RATE:
+        g = gcd(rate, SAMPLE_RATE)
+        data = resample_poly(data, SAMPLE_RATE // g, rate // g).astype(np.float32)
+    return data
+
+
 @dataclass
 class Turn:
     start: float

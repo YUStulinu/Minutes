@@ -1,0 +1,64 @@
+name: Release
+
+# Push a tag like v0.1.0: minutes-asr is built (whisper.cpp on the CPU, linked statically) for Windows
+# and Linux, checked on whisper.cpp's JFK sample, and attached to a GitHub release. For an NVIDIA GPU,
+# build it from source with -DGGML_CUDA=ON (README, "Running it").
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows-x64
+            exe: asr/build/Release/minutes-asr.exe
+          - os: ubuntu-latest
+            target: linux-x64
+            exe: asr/build/minutes-asr
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S asr -B asr/build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build asr/build --config Release --parallel --target minutes-asr
+      - name: Transcribe a sample with the built program
+        run: |
+          curl -fsSL -o tiny.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin
+          echo "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f  tiny.bin" | sha256sum -c -
+          "${{ matrix.exe }}" file asr/build/_deps/whisper-src/samples/jfk.wav --model tiny.bin --beam 1 | tee out.jsonl
+          grep -qi "ask not what your country can do for you" out.jsonl
+      - name: Package
+        run: |
+          name="minutes-asr-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          mkdir "$name"
+          cp "${{ matrix.exe }}" LICENSE "$name/"
+          if [ "$RUNNER_OS" = "Windows" ]; then 7z a "$name.zip" "$name" >/dev/null; else tar czf "$name.tar.gz" "$name"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: |
+            minutes-asr-*.zip
+            minutes-asr-*.tar.gz
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            minutes-asr-*.zip
+            minutes-asr-*.tar.gz

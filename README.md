@@ -124,6 +124,44 @@ asr/build/Release/minutes-asr file meeting.wav --model third_party/models/ggml-l
 asr/build/Release/minutes-asr live --model third_party/models/ggml-large-v3-turbo.bin --record meeting.wav   # "stop" on stdin ends it
 ```
 
+### From an AI agent (Claude Code, Codex, Cursor)
+
+An agent can't listen to a recording, but it can run Minutes on one and write the minutes itself.
+The [Minutes skill on Agensi](https://agensi.io/skills/meeting-recording-to-verified-minutes) does
+this in three steps:
+
+1. **Transcript and speakers, without the local LLM:**
+
+   ```bash
+   cd pipeline && python -m minutes.process meeting.wav --no-llm      # writes meeting.minutes.json
+   ```
+
+   `minutes-asr` reads 16-bit or float WAV at any rate. Convert other formats first:
+   `ffmpeg -i meeting.m4a -ac 1 -ar 16000 meeting.wav`.
+
+2. **The agent reads the transcript** and lists decisions and action items, each with a quote
+   copied from it, in `items.json`: `[{"type": "decision", "text": "...", "quote": "..."}]`.
+
+3. **Every quote is checked against the transcript:**
+
+   ```bash
+   python -m minutes.check meeting.minutes.json items.json   # {"kept": [...], "dropped": [...]}
+   ```
+
+   The rule is the extractor's: case and punctuation ignored, 90% similar or more. A quote may
+   also run over two or three consecutive lines, since speaker turns can cut a sentence. A kept
+   item gains its speaker and its time in the recording, and an item whose quote isn't there is
+   dropped.
+
+On 6 minutes of AMI's ES2004d, saved at 48 kHz stereo, steps 1 and 3 took 26 s on an RTX 2060.
+Four decisions were written from the transcript, plus one invented action. The check kept the
+four, each with its speaker and time, and dropped the invented one.
+
+Without building from source, take `minutes-asr` from a
+[release](https://github.com/YUStulinu/Minutes/releases) (CPU build, Windows or Linux) and point
+`MINUTES_ASR` at it. `scripts/fetch-deps.sh` still downloads the models, and the Python
+environment is still needed for the speakers.
+
 To reproduce the evaluation:
 
 ```bash
@@ -145,7 +183,7 @@ python -m minutes.evaluate_actions
 | Part | Tests | What they cover |
 |---|---|---|
 | C++ | 5 | WAV reading, writing and resampling; cutting a live stream at pauses, ignoring blips and splitting monologues; JSON output |
-| Python | 7 | speech regions and windows; clustering; speaker turns and word attribution; quote anchoring; transcript chunking; AMI summary and RTTM readers |
+| Python | 9 | speech regions and windows; clustering; speaker turns and word attribution; quote anchoring; checking items written elsewhere, including quotes across a speaker cut; audio at other rates resampled to 16 kHz; transcript chunking; AMI summary and RTTM readers |
 | TypeScript | 5 | time formatting; speaker naming; talk time; Markdown export; finding the line at a playback time |
 
 CI builds whisper.cpp and `minutes-asr` with GCC and MSVC, runs the tests, and transcribes whisper.cpp's JFK sample with the tiny English model, checking the famous sentence comes out.

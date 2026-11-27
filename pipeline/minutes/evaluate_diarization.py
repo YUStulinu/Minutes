@@ -21,24 +21,13 @@ from pyannote.core import Annotation, Segment
 from pyannote.metrics.diarization import DiarizationErrorRate
 
 from minutes.ami import MEETINGS, ROOT, read_rttm
-from minutes.diarize import Embedder, cluster, cluster_spectral, speech_regions, turns_from_windows, windows
+from minutes.diarize import Embedder, cluster, cluster_spectral, load_audio, speech_regions, turns_from_windows, windows
 
 # Average-linkage cosine distances between ECAPA windows of one speaker on a mixed recording are
 # large, so the sweep reaches well past 1.
 THRESHOLDS = [round(float(t), 2) for t in np.arange(0.50, 1.25, 0.05)]
 # Spectral clustering: the share of most similar windows each window keeps as neighbours.
 PRUNE = [0.005, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3]
-
-
-def load_audio(path: Path) -> np.ndarray:
-    from scipy.io import wavfile
-
-    rate, data = wavfile.read(path)
-    data = data.astype(np.float32) / (32768.0 if data.dtype == np.int16 else 1.0)
-    if data.ndim > 1:
-        data = data.mean(1)
-    assert rate == 16000, f"{path}: {rate} Hz"
-    return data
 
 
 def asr_words(meeting: str, asr: str) -> list[dict]:
