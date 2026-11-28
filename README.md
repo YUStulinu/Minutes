@@ -179,7 +179,8 @@ unless you give `--language`. What you give up:
 - **Accuracy.** The AMI numbers above are for large-v3-turbo. The smaller models make more mistakes;
   how many more was not measured here.
 
-The release workflow runs both commands from the archive, on a sample, before publishing.
+On a 16-thread laptop CPU, 2 minutes of an AMI meeting (EN2002a) took 48 s with `small` and 22 s
+with `base`, from the Windows release archive. The release workflow runs both commands from the archive, on a sample, before publishing.
 
 To reproduce the evaluation:
 
