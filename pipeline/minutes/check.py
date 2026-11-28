@@ -19,38 +19,7 @@ import json
 import sys
 from pathlib import Path
 
-from minutes.extract import anchor
-
-
-def joined(lines: list[dict], width: int) -> list[dict]:
-    """Every run of `width` consecutive lines as one line."""
-    out = []
-    for i in range(len(lines) - width + 1):
-        run = lines[i:i + width]
-        speakers = list(dict.fromkeys(l["speaker"] for l in run))
-        out.append({"speaker": ", ".join(speakers), "start": run[0]["start"], "end": run[-1]["end"],
-                    "text": " ".join(l["text"] for l in run)})
-    return out
-
-
-def find(quote: str, lines: list[dict]) -> dict | None:
-    for width in (1, 2, 3):
-        line = anchor(quote, lines if width == 1 else joined(lines, width))
-        if line is not None:
-            return line
-    return None
-
-
-def check(items: list[dict], lines: list[dict]) -> dict:
-    kept, dropped = [], []
-    for it in items:
-        line = find(str(it.get("quote", "")), lines)
-        if line is None:
-            dropped.append(it)
-        else:
-            kept.append({**it, "speaker": line["speaker"], "start": line["start"], "end": line["end"]})
-    kept.sort(key=lambda i: i["start"])
-    return {"kept": kept, "dropped": dropped}
+from minutes.quotes import check
 
 
 def main() -> None:

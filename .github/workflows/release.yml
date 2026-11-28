@@ -1,8 +1,9 @@
 name: Release
 
-# Push a tag like v0.1.0: minutes-asr is built (whisper.cpp on the CPU, linked statically) for Windows
-# and Linux, checked on whisper.cpp's JFK sample, and attached to a GitHub release. For an NVIDIA GPU,
-# build it from source with -DGGML_CUDA=ON (README, "Running it").
+# Push a tag like v0.2.0: minutes-asr is built (whisper.cpp on the CPU, linked statically) for Windows
+# and Linux, packed with the light install (minutes.lite), checked on whisper.cpp's JFK sample, and
+# attached to a GitHub release. For an NVIDIA GPU, build it from source with -DGGML_CUDA=ON (README,
+# "Running it").
 on:
   push:
     tags: ["v*"]
@@ -36,18 +37,31 @@ jobs:
           echo "921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f  tiny.bin" | sha256sum -c -
           "${{ matrix.exe }}" file asr/build/_deps/whisper-src/samples/jfk.wav --model tiny.bin --beam 1 | tee out.jsonl
           grep -qi "ask not what your country can do for you" out.jsonl
-      - name: Package
+      - name: Package (minutes-asr and the light install, minutes.lite)
         run: |
-          name="minutes-asr-${GITHUB_REF_NAME}-${{ matrix.target }}"
-          mkdir "$name"
+          name="minutes-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          mkdir -p "$name/minutes"
           cp "${{ matrix.exe }}" LICENSE "$name/"
+          cp pipeline/minutes/__init__.py pipeline/minutes/quotes.py pipeline/minutes/lite.py pipeline/minutes/check.py "$name/minutes/"
           if [ "$RUNNER_OS" = "Windows" ]; then 7z a "$name.zip" "$name" >/dev/null; else tar czf "$name.tar.gz" "$name"; fi
+      - name: Check the archive as a buyer would (standard-library Python only)
+        run: |
+          name="minutes-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          py=$(command -v python3 || command -v python)
+          cd "$RUNNER_TEMP" && rm -rf check && mkdir check && cd check
+          if [ "$RUNNER_OS" = "Windows" ]; then 7z x "$GITHUB_WORKSPACE/$name.zip" >/dev/null; else tar xzf "$GITHUB_WORKSPACE/$name.tar.gz"; fi
+          cp "$GITHUB_WORKSPACE/asr/build/_deps/whisper-src/samples/jfk.wav" .
+          cd "$name"
+          "$py" -s -m minutes.lite transcribe ../jfk.wav --model tiny --language en
+          echo '[{"type":"decision","text":"Serve","quote":"ask not what your country can do for you"},{"type":"action","text":"Invented","quote":"we will ship the report on Friday"}]' > ../items.json
+          "$py" -s -m minutes.lite check ../jfk.minutes.json ../items.json > ../out.json
+          "$py" -c "import json; d=json.load(open('../out.json')); assert [i['text'] for i in d['kept']] == ['Serve'] and [i['text'] for i in d['dropped']] == ['Invented'], d"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.target }}
           path: |
-            minutes-asr-*.zip
-            minutes-asr-*.tar.gz
+            minutes-*.zip
+            minutes-*.tar.gz
 
   release:
     needs: build
@@ -60,5 +74,5 @@ jobs:
         with:
           generate_release_notes: true
           files: |
-            minutes-asr-*.zip
-            minutes-asr-*.tar.gz
+            minutes-*.zip
+            minutes-*.tar.gz

@@ -12,12 +12,13 @@ parts and lists decisions and action items, each with a quote copied from the tr
 from __future__ import annotations
 
 import json
-import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass
 
 import httpx
 from rapidfuzz import fuzz
+
+from minutes.quotes import anchor, norm  # noqa: F401 (norm: used by the tests)
 
 PROMPT = """Here is part of a meeting transcript. Each line is "[time] speaker: words".
 
@@ -49,10 +50,6 @@ class Item:
     end: float
 
 
-def norm(s: str) -> str:
-    return " ".join(re.sub(r"[^\w\s']", " ", s.lower()).split())
-
-
 def chunks(lines: list[dict], words: int = 1500, overlap: int = 200) -> list[list[dict]]:
     """Parts of about `words` words, each starting `overlap` words before the previous one ended."""
     out, i = [], 0
@@ -74,19 +71,6 @@ def chunks(lines: list[dict], words: int = 1500, overlap: int = 200) -> list[lis
 
 def render(lines: list[dict]) -> str:
     return "\n".join(f"[{int(l['start'] // 60):02d}:{int(l['start'] % 60):02d}] {l['speaker']}: {l['text']}" for l in lines)
-
-
-def anchor(quote: str, lines: list[dict]) -> dict | None:
-    """The transcript line holding the quote (90%+ similar), or None."""
-    q = norm(quote)
-    if len(q.split()) < 3:
-        return None
-    best, score = None, 0.0
-    for line in lines:
-        s = fuzz.partial_ratio(q, norm(line["text"])) if len(norm(line["text"])) >= len(q) * 0.8 else 0.0
-        if s > score:
-            best, score = line, s
-    return best if score >= 90 else None
 
 
 def ask(client: httpx.Client, url: str, part: list[dict]) -> list[dict]:

@@ -101,3 +101,39 @@ def test_ami_summary_and_rttm(tmp_path, monkeypatch):
     path = tmp_path / "x.rttm"
     ami.write_rttm(path, "X1", [(0.5, 2.0, "A"), (3.0, 3.0, "B")])
     assert ami.read_rttm(path) == [(0.5, 2.0, "A")]
+
+
+def test_light_install_scores_like_rapidfuzz(monkeypatch):
+    """Without rapidfuzz (the light install), quotes are kept and dropped the same way."""
+    import importlib
+    import sys
+
+    from rapidfuzz.fuzz import partial_ratio as rf
+    monkeypatch.setitem(sys.modules, "rapidfuzz.fuzz", None)
+    monkeypatch.setitem(sys.modules, "rapidfuzz", None)
+    import minutes.quotes as q
+    pure = importlib.reload(q)
+    try:
+        assert pure.partial_ratio is not rf
+        texts = ["okay so i think we should um go with the rubber case", "fine i'll draw it up by friday",
+                 "and are we happy with the cost in that yeah yeah that was feasible"]
+        quotes = ["we should go with the rubber case", "i'll draw it up by friday", "we decided to use titanium",
+                  "are we happy with the cost in that yeah that was feasible", "we should go with the plastic case"]
+        for t in texts:
+            for s in quotes:
+                assert (pure.partial_ratio(s, t) >= 90) == (rf(s, t) >= 90), (s, t)
+        lines = [{"speaker": "", "start": 1, "end": 5, "text": "Okay so I think we should, um, go with the rubber case."}]
+        out = pure.check([{"type": "decision", "text": "Rubber", "quote": "we should go with the rubber case"},
+                          {"type": "decision", "text": "Titanium", "quote": "we decided to use titanium"}], lines)
+        assert [i["text"] for i in out["kept"]] == ["Rubber"] and [i["text"] for i in out["dropped"]] == ["Titanium"]
+    finally:
+        monkeypatch.undo()
+        importlib.reload(q)
+
+
+def test_light_transcript_lines_have_no_speakers():
+    from minutes.lite import MODELS, lines_of
+
+    segs = [{"start": 0.0, "end": 2.5, "text": "  Hello   there. ", "words": []}, {"start": 3, "end": 4, "text": " "}]
+    assert lines_of(segs) == [{"speaker": "", "start": 0.0, "end": 2.5, "text": "Hello there."}]
+    assert MODELS["large-v3-turbo"][1] == "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69"  # = fetch-deps.sh

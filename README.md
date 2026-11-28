@@ -162,10 +162,24 @@ took 303 s, about 50 s per minute of audio. It kept and dropped the same items. 
 manual transcript of those 6 minutes, the CPU transcript has a 33.4% word error rate and the
 GPU one 34.0%: the two differ, but neither is worse.
 
-Without building from source, take `minutes-asr` from a
-[release](https://github.com/YUStulinu/Minutes/releases) (CPU build, Windows or Linux) and point
-`MINUTES_ASR` at it. `scripts/fetch-deps.sh` still downloads the models, and the Python
-environment is still needed for the speakers.
+**The light install: no PyTorch, no GPU, no build.** Each
+[release](https://github.com/YUStulinu/Minutes/releases) (Windows or Linux) holds `minutes-asr`
+(CPU build) and `minutes/`, a few files that need only Python's standard library:
+
+```bash
+python -m minutes.lite transcribe meeting.wav [--model small] [--language en]   # writes meeting.minutes.json
+python -m minutes.lite check meeting.minutes.json items.json                    # same rule as minutes.check
+```
+
+Run them from the unpacked folder. The first `transcribe` downloads the Whisper model you pick
+(`tiny` 78 MB, `base` 148 MB, `small` 488 MB (the default), `medium` 1.5 GB, `large-v3-turbo`
+1.6 GB) and Silero VAD into `models/`, each checked against its SHA-256. The language is detected
+unless you give `--language`. What you give up:
+- **Speakers.** The lines have no speaker labels; telling voices apart needs the full install.
+- **Accuracy.** The AMI numbers above are for large-v3-turbo. The smaller models make more mistakes;
+  how many more was not measured here.
+
+The release workflow runs both commands from the archive, on a sample, before publishing.
 
 To reproduce the evaluation:
 
