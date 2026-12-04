@@ -47,6 +47,19 @@ def test_quotes_are_anchored_or_rejected():
     assert norm("Fine, I'll draw!") == "fine i'll draw"
 
 
+def test_a_quote_with_a_changed_number_or_negation_is_rejected():
+    from minutes.quotes import find
+
+    lines = [{"speaker": "A", "start": 0, "end": 5, "text": "Okay so we will not launch the new remote in June, the budget is too tight."},
+             {"speaker": "B", "start": 5, "end": 9, "text": "Right, and the price stays at 15 euros per unit for the first batch."},
+             {"speaker": "C", "start": 9, "end": 12, "text": "Let's meet again in five weeks to review it."}]
+    assert find("we will not launch the new remote in June", lines) is not None
+    assert find("we will launch the new remote in June the budget is too tight", lines) is None  # "not" dropped
+    assert find("the price stays at 15 euros per unit", lines) is not None
+    assert find("the price stays at 25 euros per unit", lines) is None
+    assert find("let's meet again in four weeks", lines) is None
+
+
 def test_items_from_elsewhere_are_checked_against_the_transcript():
     from minutes.check import check
 
