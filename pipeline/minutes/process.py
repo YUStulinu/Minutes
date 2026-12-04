@@ -42,7 +42,7 @@ def main() -> None:
             subprocess.run([str(EXE), "file", str(args.wav), "--model", str(MODELS / "ggml-large-v3-turbo.bin"),
                             "--vad-model", str(MODELS / "ggml-silero-v5.1.2.bin")], stdout=f, stderr=subprocess.DEVNULL,
                            check=True)
-    segments = [json.loads(l) for l in open(asr, encoding="utf-8") if l.strip()]
+    segments = [json.loads(l) for l in open(asr, encoding="utf-8", errors="replace") if l.strip()]
 
     stage("separating speakers")
     import torch

@@ -92,7 +92,8 @@ def transcribe(wav: Path, model: str, language: str, asr: Path | None, models: P
     vad = fetch(VAD[2], VAD[1], models / VAD[0])
     say(stage="transcribing", model=model)
     r = subprocess.run([str(exe), "file", str(wav), "--model", str(m), "--vad-model", str(vad), "--language", language],
-                       capture_output=True, text=True, encoding="utf-8")
+                       capture_output=True, text=True, encoding="utf-8",
+                       errors="replace")  # Whisper can split a character between two segments
     if r.returncode != 0:
         sys.exit(f"minutes-asr failed: {r.stderr.strip()[-500:]}")
     lines = lines_of([json.loads(l) for l in r.stdout.splitlines() if l.strip()])

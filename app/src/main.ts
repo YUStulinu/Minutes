@@ -46,7 +46,14 @@ function process_(wav: string, asr: string | null) {
       /* library chatter */
     }
   })
+  let failed = false
+  // A missing Python would otherwise be an uncaught 'error' event that closes the app.
+  p.on('error', (err) => {
+    failed = true
+    win.webContents.send('error', `processing could not start (${err.message}); is the Python environment set up?`)
+  })
   p.on('close', (code) => {
+    if (failed) return
     if (code === 0 && existsSync(out)) win.webContents.send('minutes', JSON.parse(readFileSync(out, 'utf-8')))
     else win.webContents.send('error', `processing failed (exit ${code}); is the Python environment set up?`)
   })
@@ -63,7 +70,16 @@ ipcMain.handle('start', () => {
   live = spawn(paths.asr, ['live', '--model', paths.model, '--record', session.wav])
   lines(live.stdout, (line) => {
     transcript.push(line)
-    win.webContents.send('segment', JSON.parse(line))
+    try {
+      win.webContents.send('segment', JSON.parse(line))
+    } catch {
+      /* not a segment */
+    }
+  })
+  live.on('error', (err) => {
+    live = null
+    session = null
+    win.webContents.send('error', `minutes-asr could not start: ${err.message}`)
   })
   lines(live.stderr, (line) => win.webContents.send('status', line))
   live.on('close', () => {
