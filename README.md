@@ -1,6 +1,6 @@
 # Minutes
 
-> **Use it from your AI agent.** The [Meeting Recording to Verified Minutes](https://agensi.io/skills/meeting-recording-to-verified-minutes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you.
+> **Use it from your AI agent.** The [Meeting Recording to Verified Minutes](https://agensi.io/skills/meeting-recording-to-verified-minutes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/RAIq4) and [Gumroad](https://iustinprodan.gumroad.com/l/aktcli).
 
 Minutes turns a meeting into minutes, entirely on your own computer:
 
