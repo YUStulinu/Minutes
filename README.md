@@ -171,6 +171,7 @@ GPU one 34.0%: the two differ, but neither is worse.
 ```bash
 python -m minutes.lite transcribe meeting.wav [--model small] [--language en]   # writes meeting.minutes.json
 python -m minutes.lite check meeting.minutes.json items.json                    # same rule as minutes.check
+python -m minutes.lite docx meeting.minutes.md [meeting.docx]                   # the minutes as a Word document
 ```
 
 Run them from the unpacked folder. The first `transcribe` downloads the Whisper model you pick

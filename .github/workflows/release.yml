@@ -42,7 +42,7 @@ jobs:
           name="minutes-${GITHUB_REF_NAME}-${{ matrix.target }}"
           mkdir -p "$name/minutes"
           cp "${{ matrix.exe }}" LICENSE "$name/"
-          cp pipeline/minutes/__init__.py pipeline/minutes/quotes.py pipeline/minutes/lite.py pipeline/minutes/check.py "$name/minutes/"
+          cp pipeline/minutes/__init__.py pipeline/minutes/quotes.py pipeline/minutes/lite.py pipeline/minutes/check.py pipeline/minutes/docx.py "$name/minutes/"
           if [ "$RUNNER_OS" = "Windows" ]; then 7z a "$name.zip" "$name" >/dev/null; else tar czf "$name.tar.gz" "$name"; fi
       - name: Check the archive as a buyer would (standard-library Python only)
         run: |

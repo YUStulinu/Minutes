@@ -3,6 +3,7 @@ standard library and the minutes-asr program from a release. No PyTorch, no GPU,
 
     python -m minutes.lite transcribe meeting.wav [--model small] [--language en]
     python -m minutes.lite check meeting.minutes.json items.json
+    python -m minutes.lite docx meeting.minutes.md [meeting.docx]
 
 `transcribe` downloads the Whisper model on first use (checked against its SHA-256) and writes
 meeting.minutes.json in the same shape minutes.process writes, without speaker labels: telling
@@ -119,11 +120,21 @@ def main() -> None:
     c = sub.add_parser("check", help="keep only the items whose quote is in the transcript")
     c.add_argument("minutes", type=Path)
     c.add_argument("items", type=Path)
+    d = sub.add_parser("docx", help="minutes written in Markdown to a Word document")
+    d.add_argument("markdown", type=Path)
+    d.add_argument("out", type=Path, nargs="?")
     a = ap.parse_args()
     if a.cmd == "transcribe":
         if not a.wav.is_file():
             sys.exit(f"no such file: {a.wav}")
         transcribe(a.wav, a.model, a.language, a.asr, a.models, a.out or a.wav.with_suffix(".minutes.json"))
+    elif a.cmd == "docx":
+        from minutes.docx import markdown_to_docx
+        if not a.markdown.is_file():
+            sys.exit(f"no such file: {a.markdown}")
+        out = a.out or a.markdown.with_suffix(".docx")
+        n = markdown_to_docx(a.markdown.read_text(encoding="utf-8"), out)
+        print(json.dumps({"docx": str(out.resolve()), "paragraphs": n}))
     else:
         items = json.loads(a.items.read_text(encoding="utf-8"))
         if not isinstance(items, list):

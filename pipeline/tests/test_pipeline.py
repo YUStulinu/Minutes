@@ -150,3 +150,20 @@ def test_light_transcript_lines_have_no_speakers():
     segs = [{"start": 0.0, "end": 2.5, "text": "  Hello   there. ", "words": []}, {"start": 3, "end": 4, "text": " "}]
     assert lines_of(segs) == [{"speaker": "", "start": 0.0, "end": 2.5, "text": "Hello there."}]
     assert MODELS["large-v3-turbo"][1] == "1fc70f774d38eb169993ac391eea357ef47c88757ef72ee5943879b7e8e2bc69"  # = fetch-deps.sh
+
+
+def test_minutes_markdown_becomes_a_word_document(tmp_path):
+    import zipfile
+    import xml.dom.minidom
+    from minutes.docx import markdown_to_docx
+    md = ("# Weekly sync\n\n**Date:** 2026-12-11 · 32 min\n\n## Decisions\n\n- Ship v2 on **Friday** [12:40]\n"
+          "- Budget stays at 5 < 6 & more\n\n## Action items\n\n1. Kate sends the report by Monday [20:15]\n")
+    out = tmp_path / "m.docx"
+    assert markdown_to_docx(md, out) == 7
+    with zipfile.ZipFile(out) as z:
+        doc = z.read("word/document.xml").decode("utf-8")
+        for part in z.namelist():
+            if part.endswith(".xml") or part.endswith(".rels"):
+                xml.dom.minidom.parseString(z.read(part))   # every part is well-formed XML
+    assert 'w:val="Heading1"' in doc and "Weekly sync" in doc
+    assert "5 &lt; 6 &amp; more" in doc and "<w:b/>" in doc and 'w:numId w:val="2"' in doc
