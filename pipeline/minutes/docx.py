@@ -108,7 +108,7 @@ def markdown_to_docx(md: str, out: Path) -> int:
             buf.append(s)
     flush()
     body = "".join(paras) + ('<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
-                             '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>')
+                             '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr>')
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("[Content_Types].xml", _CT)
