@@ -1,8 +1,8 @@
 # Minutes
 
-> **Use it from your AI agent.** The [Meeting Recording to Verified Minutes](https://agensi.io/skills/meeting-recording-to-verified-minutes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/RAIq4) and [Gumroad](https://iustinprodan.gumroad.com/l/aktcli).
+> **Use it from your AI agent.** The [Meeting Recording to Verified Minutes](https://agensi.io/skills/meeting-recording-to-verified-minutes) skill on Agensi teaches Claude Code, Codex, Cursor and other agents to run it for you. Also on [Payhip](https://payhip.com/b/RAIq4), [Gumroad](https://iustinprodan.gumroad.com/l/aktcli) and [AgentAlley](https://agentalley.io/item/?slug=minutes-meeting-recording-to-verified-minutes).
 
-> **Try it free first.** [Minutes Lite](https://agensi.io/skills/free-meeting-minutes-from-transcript-decisions-actions) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/LgjFO) and [Gumroad](https://iustinprodan.gumroad.com/l/minutes-lite).
+> **Try it free first.** [Minutes Lite](https://agensi.io/skills/free-meeting-minutes-from-transcript-decisions-actions) is a free, instructions-only version: paste your input and your agent does the core job, nothing to install. Also on [Payhip](https://payhip.com/b/LgjFO), [Gumroad](https://iustinprodan.gumroad.com/l/minutes-lite) and [AgentAlley](https://agentalley.io/item/?slug=minutes-lite-free-minutes-from-a-transcript).
 
 Minutes turns a meeting into minutes, entirely on your own computer:
 
