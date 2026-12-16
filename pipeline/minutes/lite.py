@@ -105,6 +105,26 @@ def transcribe(wav: Path, model: str, language: str, asr: Path | None, models: P
     return result
 
 
+def talk_time(lines: list) -> dict:
+    """Who spoke how long: each speaker label's total seconds, share of the speaking time and turns."""
+    per: dict = {}
+    for l in lines:
+        s = l.get("speaker") or ""
+        if not s:
+            continue
+        d = per.setdefault(s, {"speaker": s, "seconds": 0.0, "turns": 0})
+        d["seconds"] += max(0.0, float(l["end"]) - float(l["start"]))
+        d["turns"] += 1
+    total = sum(d["seconds"] for d in per.values())
+    rows = sorted(per.values(), key=lambda d: -d["seconds"])
+    for d in rows:
+        d["share"] = round(100 * d["seconds"] / total, 1) if total else 0.0
+        d["seconds"] = round(d["seconds"], 1)
+    if not rows:
+        return {"speakers": [], "note": "no speaker labels in this transcript (the light install has none; the full install adds them)"}
+    return {"speakers": rows, "total_seconds": round(total, 1)}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="python -m minutes.lite")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -120,6 +140,8 @@ def main() -> None:
     c = sub.add_parser("check", help="keep only the items whose quote is in the transcript")
     c.add_argument("minutes", type=Path)
     c.add_argument("items", type=Path)
+    s = sub.add_parser("talktime", help="how long each speaker spoke (full install: speaker labels)")
+    s.add_argument("minutes", type=Path)
     d = sub.add_parser("docx", help="minutes written in Markdown to a Word document")
     d.add_argument("markdown", type=Path)
     d.add_argument("out", type=Path, nargs="?")
@@ -128,6 +150,8 @@ def main() -> None:
         if not a.wav.is_file():
             sys.exit(f"no such file: {a.wav}")
         transcribe(a.wav, a.model, a.language, a.asr, a.models, a.out or a.wav.with_suffix(".minutes.json"))
+    elif a.cmd == "talktime":
+        print(json.dumps(talk_time(json.loads(a.minutes.read_text(encoding="utf-8"))["lines"]), indent=1, ensure_ascii=False))
     elif a.cmd == "docx":
         from minutes.docx import markdown_to_docx
         if not a.markdown.is_file():

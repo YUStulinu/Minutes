@@ -167,3 +167,13 @@ def test_minutes_markdown_becomes_a_word_document(tmp_path):
                 xml.dom.minidom.parseString(z.read(part))   # every part is well-formed XML
     assert 'w:val="Heading1"' in doc and "Weekly sync" in doc
     assert "5 &lt; 6 &amp; more" in doc and "<w:b/>" in doc and 'w:numId w:val="2"' in doc
+
+
+def test_talk_time():
+    from minutes.lite import talk_time
+    lines = [{"speaker": "S0", "start": 0.0, "end": 30.0, "text": "a"}, {"speaker": "S1", "start": 30.0, "end": 40.0, "text": "b"},
+             {"speaker": "S0", "start": 40.0, "end": 50.0, "text": "c"}]
+    r = talk_time(lines)
+    assert r["total_seconds"] == 50.0
+    assert [(d["speaker"], d["seconds"], d["share"], d["turns"]) for d in r["speakers"]] == [("S0", 40.0, 80.0, 2), ("S1", 10.0, 20.0, 1)]
+    assert talk_time([{"speaker": "", "start": 0, "end": 5, "text": "x"}])["speakers"] == []
