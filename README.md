@@ -225,3 +225,7 @@ CI builds whisper.cpp and `minutes-asr` with GCC and MSVC, runs the tests, and t
 | SpeechBrain and its ECAPA model | Apache 2.0 |
 | Qwen2.5-7B-Instruct | Apache 2.0 |
 | AMI Meeting Corpus | CC BY 4.0. Not redistributed here: `scripts/fetch-deps.sh --ami` downloads the audio from the Hugging Face copy and the annotations from the Internet Archive's copy of the official file. |
+
+---
+
+[Commit history](https://github.com/YUStulinu/Minutes/commits/main/) · [Contributors](https://github.com/YUStulinu/Minutes/graphs/contributors)
